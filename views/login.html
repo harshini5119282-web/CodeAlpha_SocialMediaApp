@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#11998e,#38ef7d);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.box{
+background:white;
+padding:40px;
+width:350px;
+border-radius:15px;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+h1{
+text-align:center;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:8px;
+box-sizing:border-box;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#11998e;
+color:white;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0c7c72;
+}
+
+p{
+text-align:center;
+}
+
+a{
+text-decoration:none;
+color:#11998e;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>Login</h1>
+
+<input type="email" id="email" placeholder="Email">
+
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p>
+New User?
+<a href="/register">Register</a>
+</p>
+
+</div>
+
+<script>
+
+function login(){
+
+fetch("/login",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+email:email.value,
+password:password.value
+})
+
+})
+.then(res=>res.text())
+.then(data=>{
+
+if(data==="success"){
+alert("Login Successful");
+window.location.href="/home";
+}
+else{
+alert("Invalid Credentials");
+}
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
